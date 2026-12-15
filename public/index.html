@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="A cozy place to catch up with your people.">
+    <title>Bako — good chats, good people</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <a class="brand" href="#" aria-label="Bako home"><span class="brand-mark">b</span><span>bako</span></a>
+          <button class="icon-button mobile-close" id="mobile-close" aria-label="Close rooms">×</button>
+        </div>
+        <div class="workspace-chip"><span class="workspace-dot"></span><span>your little corner</span><span class="chevron">⌄</span></div>
+        <div class="sidebar-section-heading"><span>YOUR ROOMS</span><button class="tiny-add" id="new-room-open" aria-label="Create a room">+</button></div>
+        <label class="room-search"><span>⌕</span><input id="room-search" placeholder="Find a room..." autocomplete="off"></label>
+        <nav class="room-list" id="room-list" aria-label="Chat rooms"></nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note"><span class="note-spark">✳</span><span><strong>Good chats start here.</strong><small>Make yourself at home.</small></span></div>
+          <button class="profile-button" id="profile-button">
+            <span class="avatar avatar-me" id="profile-avatar">M</span><span class="profile-copy"><strong id="profile-name">You</strong><small id="profile-email">Online</small></span><span class="profile-menu">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Conversation">
+        <header class="chat-header">
+          <button class="icon-button menu-button" id="mobile-menu" aria-label="Open rooms">☰</button>
+          <div class="room-heading">
+            <span class="hash-mark">#</span>
+            <div><h1 id="room-title">the-lobby</h1><p id="room-description">A little space for everyone</p></div>
+          </div>
+          <div class="header-actions">
+            <div class="online-pill"><span class="online-dot"></span><span id="online-count">1</span><span>here</span></div>
+            <button class="icon-button header-search-button" id="focus-search" aria-label="Search rooms">⌕</button>
+            <button class="icon-button" id="logout-button" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg></button>
+          </div>
+        </header>
+        <div class="welcome-banner" id="welcome-banner"><span class="welcome-icon">✳</span><span><strong>Hey, welcome to the room!</strong><small>Say hi, share a thought, or just hang out.</small></span><button id="dismiss-welcome" aria-label="Dismiss welcome">×</button></div>
+        <div class="messages-area" id="messages-area">
+          <div class="messages-list" id="messages-list"></div>
+        </div>
+        <form class="composer" id="message-form">
+          <button type="button" class="composer-action" id="composer-emoji" aria-label="Add a smile">☺</button>
+          <textarea id="message-input" rows="1" maxlength="2000" placeholder="Message #the-lobby" aria-label="Write a message"></textarea>
+          <div class="composer-tools"><span class="composer-hint">Press <kbd>Enter</kbd> to send</span><button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button></div>
+        </form>
+        <footer class="chat-footer"><span>Keep it kind. Keep it <span class="footer-heart">♥</span> Bako.</span><span>Made for good conversations</span></footer>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="auth-modal">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-logo"><span class="brand-mark">b</span><span>bako</span></div>
+        <p class="eyebrow">YOUR PEOPLE, YOUR PLACE</p>
+        <h1 id="auth-title">Good chats start<br>with a hello.</h1>
+        <p class="auth-intro">Drop into a room and pick up where the good conversations happen.</p>
+        <div class="auth-tabs"><button class="auth-tab active" data-mode="guest">Join as a guest</button><button class="auth-tab" data-mode="account">Sign in</button></div>
+        <form id="auth-form">
+          <div class="auth-field" id="email-field" hidden><label for="auth-email">Email address</label><input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+          <div class="auth-field"><label for="auth-name" id="name-label">What should we call you?</label><input id="auth-name" maxlength="32" placeholder="Your name" autocomplete="nickname" required></div>
+          <div class="auth-field" id="password-field" hidden><label for="auth-password">Password</label><input id="auth-password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="current-password"></div>
+          <p class="auth-error" id="auth-error" role="alert"></p>
+          <button class="primary-button" id="auth-submit" type="submit">Join the conversation <span>→</span></button>
+        </form>
+        <p class="auth-privacy">Guest chats are saved on this server too. <button id="create-account-toggle">Create an account instead</button></p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop modal-hidden" id="room-modal">
+      <section class="room-modal-card" aria-labelledby="new-room-title">
+        <button class="modal-close" id="new-room-close" aria-label="Close">×</button>
+        <span class="modal-icon">#</span>
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2 id="new-room-title">Start a new room</h2>
+        <p class="modal-description">Give your people a place to gather.</p>
+        <form id="room-form">
+          <label for="room-name">Room name</label>
+          <div class="room-name-input"><span>#</span><input id="room-name" maxlength="32" placeholder="e.g. book-club" required></div>
+          <label for="room-description">A little description <span class="optional">(optional)</span></label>
+          <input id="room-description-input" maxlength="120" placeholder="What are we chatting about?">
+          <p class="auth-error" id="room-error" role="alert"></p>
+          <button class="primary-button" type="submit">Create room <span>→</span></button>
+        </form>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
